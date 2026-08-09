@@ -1,0 +1,281 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Student Details
+{% endblock %}
+
+{% block content %}
+
+<!-- ================= HEADER ================= -->
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+
+    <div>
+
+        <h2 class="fw-bold mb-1">
+            Student Details
+        </h2>
+
+        <p class="text-muted mb-0">
+            View complete student information.
+        </p>
+
+    </div>
+
+    <a
+        href="{% url 'home' %}"
+        class="btn btn-outline-secondary"
+    >
+
+        <i class="bi bi-arrow-left"></i>
+        Back to Students
+
+    </a>
+
+</div>
+
+
+<!-- ================= STUDENT PROFILE ================= -->
+
+<div class="card shadow-sm border-0">
+
+    <div class="card-body p-4">
+
+        <!-- Student Header -->
+
+        <div class="d-flex align-items-center mb-4">
+
+            <div
+                class="bg-primary text-white rounded-circle
+                       d-flex align-items-center justify-content-center
+                       me-3"
+                style="width: 65px; height: 65px;"
+            >
+
+                <i class="bi bi-person-fill fs-2"></i>
+
+            </div>
+
+            <div>
+
+                <h3 class="fw-bold mb-1">
+                    {{ student.full_name }}
+                </h3>
+
+                {% if student.status == "Active" %}
+
+                    <span class="badge bg-success">
+                        Active
+                    </span>
+
+                {% else %}
+
+                    <span class="badge bg-secondary">
+                        Inactive
+                    </span>
+
+                {% endif %}
+
+            </div>
+
+        </div>
+
+
+        <hr>
+
+
+        <!-- ================= PERSONAL INFORMATION ================= -->
+
+        <h5 class="fw-bold mb-3 mt-4">
+
+            <i class="bi bi-person"></i>
+            Personal Information
+
+        </h5>
+
+        <div class="row g-4">
+
+            <div class="col-md-4">
+
+                <small class="text-muted">
+                    Full Name
+                </small>
+
+                <div class="fw-semibold">
+                    {{ student.full_name }}
+                </div>
+
+            </div>
+
+
+            <div class="col-md-4">
+
+                <small class="text-muted">
+                    Age
+                </small>
+
+                <div class="fw-semibold">
+                    {{ student.age }}
+                </div>
+
+            </div>
+
+
+            <div class="col-md-4">
+
+                <small class="text-muted">
+                    Gender
+                </small>
+
+                <div class="fw-semibold">
+                    {{ student.gender }}
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <hr class="my-4">
+
+
+        <!-- ================= CONTACT INFORMATION ================= -->
+
+        <h5 class="fw-bold mb-3">
+
+            <i class="bi bi-telephone"></i>
+            Contact Information
+
+        </h5>
+
+        <div class="row g-4">
+
+            <div class="col-md-6">
+
+                <small class="text-muted">
+                    Email
+                </small>
+
+                <div class="fw-semibold">
+                    {{ student.email }}
+                </div>
+
+            </div>
+
+
+            <div class="col-md-6">
+
+                <small class="text-muted">
+                    Phone
+                </small>
+
+                <div class="fw-semibold">
+                    {{ student.phone }}
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <hr class="my-4">
+
+
+        <!-- ================= ACADEMIC INFORMATION ================= -->
+
+        <h5 class="fw-bold mb-3">
+
+            <i class="bi bi-mortarboard"></i>
+            Academic Information
+
+        </h5>
+
+        <div class="row g-4">
+
+            <div class="col-md-4">
+
+                <small class="text-muted">
+                    Course
+                </small>
+
+                <div class="fw-semibold">
+                    {{ student.course }}
+                </div>
+
+            </div>
+
+
+            <div class="col-md-4">
+
+                <small class="text-muted">
+                    Admission Date
+                </small>
+
+                <div class="fw-semibold">
+                    {{ student.admission_date|date:"M d, Y" }}
+                </div>
+
+            </div>
+
+
+            <div class="col-md-4">
+
+                <small class="text-muted">
+                    Status
+                </small>
+
+                <div class="fw-semibold">
+
+                    {% if student.status == "Active" %}
+
+                        <span class="badge bg-success">
+                            Active
+                        </span>
+
+                    {% else %}
+
+                        <span class="badge bg-secondary">
+                            Inactive
+                        </span>
+
+                    {% endif %}
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- ================= ACTIONS ================= -->
+
+        <div class="d-flex justify-content-end gap-2 mt-5">
+
+            <a
+                href="{% url 'home' %}"
+                class="btn btn-outline-secondary"
+            >
+
+                <i class="bi bi-arrow-left"></i>
+                Back
+
+            </a>
+
+
+            <a
+                href="{% url 'update_student' student.id %}"
+                class="btn btn-warning"
+            >
+
+                <i class="bi bi-pencil-square"></i>
+                Edit Student
+
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

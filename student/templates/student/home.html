@@ -1,0 +1,695 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Dashboard
+{% endblock %}
+
+{% block content %}
+
+<div class="text-center mb-4">
+
+    <!-- Institution Name -->
+    <h1 class="fw-bold text-primary mb-2">
+        {{ institution.name }}
+    </h1>
+
+    <!-- Dashboard Title -->
+    <h2 class="fw-bold mb-1">
+        Student Management Dashboard
+    </h2>
+
+    <p class="text-muted mb-0">
+        Manage all student records efficiently.
+    </p>
+
+</div>
+<!-- ================= SEARCH + FILTERS ================= -->
+
+<div class="card shadow-sm border-0 mb-4">
+
+    <div class="card-body">
+
+        <form method="GET">
+
+            <div class="row g-3 align-items-end">
+
+                <!-- Search -->
+
+                <div class="col-md-5">
+
+                    <label class="form-label fw-semibold">
+                        Search Student
+                    </label>
+
+                    <input
+                        type="text"
+                        name="search"
+                        class="form-control"
+                        placeholder="Name, email, phone or course..."
+                        value="{{ query }}"
+                    >
+
+                </div>
+
+
+                <!-- Status -->
+
+                <div class="col-md-2">
+
+                    <label class="form-label fw-semibold">
+                        Status
+                    </label>
+
+                    <select
+                        name="status"
+                        class="form-select"
+                    >
+
+                        <option value="">
+                            All Status
+                        </option>
+
+                        <option
+                            value="Active"
+                            {% if status_filter == "Active" %}selected{% endif %}
+                        >
+                            Active
+                        </option>
+
+                        <option
+                            value="Inactive"
+                            {% if status_filter == "Inactive" %}selected{% endif %}
+                        >
+                            Inactive
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <!-- Course -->
+
+                <div class="col-md-3">
+
+                    <label class="form-label fw-semibold">
+                        Course
+                    </label>
+
+                    <select
+                        name="course"
+                        class="form-select"
+                    >
+
+                        <option value="">
+                            All Courses
+                        </option>
+
+                        {% for course in courses %}
+
+                        <option
+                            value="{{ course }}"
+                            {% if course_filter == course %}selected{% endif %}
+                        >
+                            {{ course }}
+                        </option>
+
+                        {% endfor %}
+
+                    </select>
+
+                </div>
+
+
+                <!-- Search Button -->
+
+                <div class="col-md-1">
+
+                    <button
+                        type="submit"
+                        class="btn btn-primary w-100"
+                        title="Apply Filters"
+                    >
+
+                        <i class="bi bi-search"></i>
+
+                    </button>
+
+                </div>
+
+
+                <!-- Clear Button -->
+
+                <div class="col-md-1">
+
+                    <a
+                        href="{% url 'home' %}"
+                        class="btn btn-outline-secondary w-100"
+                        title="Clear Filters"
+                    >
+
+                        <i class="bi bi-x-lg"></i>
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+<div class="d-flex justify-content-end gap-2">
+
+    <!-- Import Excel -->
+
+    <button
+        type="button"
+        class="btn btn-outline-primary"
+        data-bs-toggle="modal"
+        data-bs-target="#importExcelModal"
+    >
+
+        <i class="bi bi-file-earmark-arrow-up"></i>
+
+        Import Excel
+
+    </button>
+
+
+    <!-- Export Excel -->
+
+    <a
+        href="{% url 'export_students' %}?search={{ query|urlencode }}&status={{ status_filter|urlencode }}&course={{ course_filter|urlencode }}"
+        class="btn btn-outline-success"
+    >
+        <i class="bi bi-file-earmark-excel"></i>
+        Export Excel
+    </a>
+
+
+    <!-- Download Template -->
+
+    <a
+        href="{% url 'download_template' %}"
+        class="btn btn-outline-secondary"
+    >
+
+        <i class="bi bi-file-earmark-spreadsheet"></i>
+        Template
+
+    </a>
+
+
+    <!-- Add Student -->
+
+    <a
+        href="{% url 'add_student' %}"
+        class="btn btn-success"
+    >
+
+        <i class="bi bi-plus-circle"></i>
+        Add Student
+
+    </a>
+
+</div>
+<br>
+{% if query or status_filter or course_filter %}
+
+<div class="alert alert-info">
+
+    <i class="bi bi-funnel-fill"></i>
+
+    Showing
+    <strong>{{ students|length }}</strong>
+    student(s)
+
+    {% if query %}
+        matching "<strong>{{ query }}</strong>"
+    {% endif %}
+
+    {% if status_filter %}
+        with status
+        "<strong>{{ status_filter }}</strong>"
+    {% endif %}
+
+    {% if course_filter %}
+        in
+        "<strong>{{ course_filter }}</strong>"
+    {% endif %}
+
+</div>
+
+{% endif %}
+
+<!-- ================= STATISTICS ================= -->
+
+<div class="row g-4 mb-4">
+
+    <!-- Total Students -->
+
+    <div class="col-md-4">
+
+        <div class="card shadow-sm border-0 h-100">
+
+            <div class="card-body">
+
+                <div class="d-flex justify-content-between align-items-center">
+
+                    <div>
+
+                        <p class="text-muted mb-1">
+                            Total Students
+                        </p>
+
+                        <h2 class="fw-bold mb-0">
+                            {{ total_students }}
+                        </h2>
+
+                    </div>
+
+                    <div class="fs-1 text-primary">
+
+                        <i class="bi bi-people-fill"></i>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- Active Students -->
+
+    <div class="col-md-4">
+
+        <div class="card shadow-sm border-0 h-100">
+
+            <div class="card-body">
+
+                <div class="d-flex justify-content-between align-items-center">
+
+                    <div>
+
+                        <p class="text-muted mb-1">
+                            Active Students
+                        </p>
+
+                        <h2 class="fw-bold mb-0">
+                            {{ active_students }}
+                        </h2>
+
+                    </div>
+
+                    <div class="fs-1 text-success">
+
+                        <i class="bi bi-person-check-fill"></i>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- Inactive Students -->
+
+    <div class="col-md-4">
+
+        <div class="card shadow-sm border-0 h-100">
+
+            <div class="card-body">
+
+                <div class="d-flex justify-content-between align-items-center">
+
+                    <div>
+
+                        <p class="text-muted mb-1">
+                            Inactive Students
+                        </p>
+
+                        <h2 class="fw-bold mb-0">
+                            {{ inactive_students }}
+                        </h2>
+
+                    </div>
+
+                    <div class="fs-1 text-secondary">
+
+                        <i class="bi bi-person-dash-fill"></i>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<div class="table-responsive">
+
+    <table class="table table-hover align-middle shadow-sm">
+
+        <thead class="table-dark">
+
+            <tr>
+
+                <th>Name</th>
+                <th>Course</th>
+                <th>Phone</th>
+                <th>Admission Date</th>
+                <th>Status</th>
+                <th>Actions</th>
+
+            </tr>
+
+        </thead>
+
+
+        <tbody>
+
+            {% for student in students %}
+
+            <tr>
+
+                <td class="fw-semibold">
+                    {{ student.full_name }}
+                </td>
+            
+            
+                <td>
+                    {{ student.course }}
+                </td>
+            
+            
+                <td>
+                    {{ student.phone }}
+                </td>
+            
+            
+                <td>
+                    {{ student.admission_date|date:"M d, Y" }}
+                </td>
+            
+            
+                <td>
+                
+                    {% if student.status == "Active" %}
+                
+                        <span class="badge bg-success">
+                            Active
+                        </span>
+                    
+                    {% else %}
+                    
+                        <span class="badge bg-secondary">
+                            Inactive
+                        </span>
+                    
+                    {% endif %}
+                    
+                </td>
+            
+            
+                <td>
+                
+                    <div class="d-flex gap-1">
+                    
+                        <!-- View -->
+                    
+                        <a
+                            href="{% url 'student_detail' student.id %}"
+                            class="btn btn-info btn-sm text-white"
+                        >
+                    
+                            <i class="bi bi-eye"></i>
+                            View
+                    
+                        </a>
+                    
+                    
+                        <!-- Edit -->
+                    
+                        <a
+                            href="{% url 'update_student' student.id %}"
+                            class="btn btn-warning btn-sm"
+                        >
+                    
+                            <i class="bi bi-pencil-square"></i>
+                            Edit
+                    
+                        </a>
+                    
+                    
+                        <!-- Delete -->
+                    
+                        <a
+                            href="{% url 'delete_student' student.id %}"
+                            class="btn btn-danger btn-sm"
+                        >
+                    
+                            <i class="bi bi-trash"></i>
+                            Delete
+                    
+                        </a>
+                    
+                    </div>
+                
+                </td>
+            
+            </tr>
+
+            {% empty %}
+
+            <tr>
+            
+                <td colspan="6" class="text-center py-5">
+                
+                    <i class="bi bi-people fs-2 text-muted"></i>
+                
+                    <p class="text-muted mb-0 mt-2">
+                    
+                        {% if query or status_filter or course_filter %}
+                    
+                            No students found matching your filters.
+                    
+                        {% else %}
+                    
+                            No students have been added yet.
+                    
+                        {% endif %}
+                    
+                    </p>
+                
+                </td>
+            
+            </tr>
+
+            {% endfor %}
+
+        </tbody>
+
+    </table>
+
+    <!-- ================= PAGINATION ================= -->
+
+    {% if students.paginator.num_pages > 1 %}
+
+    <div class="d-flex justify-content-center align-items-center mt-4 mb-4">
+
+        <!-- Previous -->
+        {% if students.has_previous %}
+            <a href="?page={{ students.previous_page_number }}{% if query %}&search={{ query }}{% endif %}{% if status_filter %}&status={{ status_filter }}{% endif %}{% if course_filter %}&course={{ course_filter }}{% endif %}"
+               class="btn btn-outline-primary me-2">
+                &laquo; Previous
+            </a>
+        {% else %}
+            <button class="btn btn-outline-secondary me-2" disabled>
+                &laquo; Previous
+            </button>
+        {% endif %}
+
+
+        <!-- Page Numbers -->
+        {% for num in students.paginator.page_range %}
+
+            {% if students.number == num %}
+
+                <span class="btn btn-primary me-1">
+                    {{ num }}
+                </span>
+
+            {% else %}
+
+                <a href="?page={{ num }}{% if query %}&search={{ query }}{% endif %}{% if status_filter %}&status={{ status_filter }}{% endif %}{% if course_filter %}&course={{ course_filter }}{% endif %}"
+                   class="btn btn-outline-primary me-1">
+                    {{ num }}
+                </a>
+
+            {% endif %}
+
+        {% endfor %}
+
+
+        <!-- Next -->
+        {% if students.has_next %}
+
+            <a href="?page={{ students.next_page_number }}{% if query %}&search={{ query }}{% endif %}{% if status_filter %}&status={{ status_filter }}{% endif %}{% if course_filter %}&course={{ course_filter }}{% endif %}"
+               class="btn btn-outline-primary ms-1">
+                Next &raquo;
+            </a>
+
+        {% else %}
+
+            <button class="btn btn-outline-secondary ms-1" disabled>
+                Next &raquo;
+            </button>
+
+        {% endif %}
+
+    </div>
+
+    {% endif %}
+
+</div>
+
+<!-- ================= IMPORT EXCEL MODAL ================= -->
+
+<div
+    class="modal fade"
+    id="importExcelModal"
+    tabindex="-1"
+    aria-labelledby="importExcelModalLabel"
+    aria-hidden="true"
+>
+
+    <div class="modal-dialog">
+
+        <div class="modal-content">
+
+            <!-- Header -->
+
+            <div class="modal-header">
+
+                <h5
+                    class="modal-title fw-bold"
+                    id="importExcelModalLabel"
+                >
+
+                    <i class="bi bi-file-earmark-excel"></i>
+
+                    Import Students from Excel
+
+                </h5>
+
+                <button
+                    type="button"
+                    class="btn-close"
+                    data-bs-dismiss="modal"
+                ></button>
+
+            </div>
+
+
+            <!-- Body -->
+
+            <div class="modal-body">
+
+                <div class="alert alert-info">
+
+                    <i class="bi bi-info-circle"></i>
+
+                    Upload an Excel file containing student records.
+
+                </div>
+
+
+                <form
+                    method="POST"
+                    action="{% url 'import_students' %}"
+                    enctype="multipart/form-data"
+                >
+
+                    {% csrf_token %}
+
+
+                    <div class="mb-3">
+
+                        <label class="form-label fw-semibold">
+
+                            Select Excel File
+
+                        </label>
+
+                        <input
+                            type="file"
+                            name="excel_file"
+                            class="form-control"
+                            accept=".xlsx"
+                            required
+                        >
+
+                        <div class="form-text">
+
+                            Only .xlsx files are supported.
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="d-flex justify-content-end gap-2">
+
+                        <button
+                            type="button"
+                            class="btn btn-outline-secondary"
+                            data-bs-dismiss="modal"
+                        >
+
+                            Cancel
+
+                        </button>
+
+
+                        <button
+                            type="submit"
+                            class="btn btn-primary"
+                        >
+
+                            <i class="bi bi-upload"></i>
+
+                            Upload Excel
+
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

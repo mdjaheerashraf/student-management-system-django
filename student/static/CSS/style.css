@@ -1,0 +1,65 @@
+body{
+    background:#f4f6f9;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+.card{
+
+    border-radius:15px;
+
+    transition:.3s;
+}
+
+.card:hover{
+
+    transform:translateY(-5px);
+}
+
+.table th,
+.table td {
+    white-space: nowrap;
+}
+
+.table {
+    background: #ffffff;
+}
+
+.table{
+
+    border-radius:12px;
+    background: #ffffff;
+    overflow:hidden;
+}
+
+footer{
+    margin-top:80px;
+}
+
+/* ================================
+   Sticky Footer Layout
+================================ */
+
+html,
+body {
+    height: 100%;
+    margin: 0;
+}
+
+body {
+    min-height: 100vh;
+}
+
+.page-wrapper {
+    min-height: calc(100vh - 60px);
+    display: flex;
+    flex-direction: column;
+}
+
+.main-content {
+    flex: 1;
+}
+
+.footer {
+    margin-top: auto;
+    width: 100%;
+}
