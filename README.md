@@ -287,14 +287,14 @@ Screenshots of the application can be added here to showcase the user interface 
 <img width="1895" height="916" alt="image" src="https://github.com/user-attachments/assets/d7be038a-1f4a-4252-9a0b-a6fc14808825" />
 
 
-### Student Details
-
-<img width="1919" height="918" alt="image" src="https://github.com/user-attachments/assets/7c1caf9e-eeb8-4e7f-9501-21ec6b69001b" />
-
-
 ### Student Dashboard
 
 <img width="1916" height="912" alt="image" src="https://github.com/user-attachments/assets/64d43229-f02d-481c-9df4-4ab5ecd39287" />
+
+
+### View Student Details
+
+<img width="1919" height="918" alt="image" src="https://github.com/user-attachments/assets/7c1caf9e-eeb8-4e7f-9501-21ec6b69001b" />
 
 
 ---
